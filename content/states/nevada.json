@@ -5,7 +5,7 @@
   "agency": "Nevada Department of Motor Vehicles",
   "statute": "Nevada Revised Statute 482.2605",
   "seoTitle": "Nevada Bonded Title: Cost & Requirements",
-  "metaDescription": "A bonded title in Nevada costs $100 or 1.5% of the bond amount. Bond amount: 1.5x the vehicle's Manufacturer's Suggested Retail Price.",
+  "metaDescription": "A bonded title in Nevada costs $100 or 1.5% of the bond amount. Bond amount: 1.5x the value of the vehicle.",
   "image": "classic-truck",
   "intro": [
     "Follow the links below to find and apply for your Nevada surety bond and let our expert staff get the bond you need at the lowest possible price."
@@ -15,7 +15,7 @@
     "minPremium": "$100",
     "rate": "1.5%",
     "instantIssueUpTo": "$50,000",
-    "amountRequired": "1.5x the vehicle's Manufacturer's Suggested Retail Price (MSRP)"
+    "amountRequired": "1.5x the value of the vehicle, as determined by the DMV"
   },
   "faqs": [
     {
@@ -83,7 +83,7 @@
     {
       "q": "How do I determine my bond amount?",
       "a": [
-        "Nevada statute 482.2605 dictates that the bond amount must be equal to one and a half times the value of the vehicle's Manufacturer's Suggested Retail Price (MSRP). Lost title bonds for salvage vehicles must equal 25% of the vehicle's MSRP value.",
+        "The bond amount is one and a half times the value of the vehicle. The DMV determines that value and tells you the figure before you buy the bond, so you do not have to work it out yourself. Lost title bonds for salvage vehicles must equal 25% of the vehicle's MSRP value.",
         "If you need help determining your required surety bond amount, contact the Department of Motor Vehicles before purchasing your bond. The state DMV website specifically advises NOT to purchase a surety bond until the DMV has authorized your bonded title application."
       ]
     },
@@ -119,7 +119,7 @@
         "Contact the DMV. Bonded title applicants in Nevada should consult the DMV's Title Research Section at (775) 684-4180 prior to purchasing a surety bond. Nevada does not require all title applicants to obtain a bonded title, and usually only does so as an absolute last resort. Title applicants should ensure that they actually need a bond before purchasing one. If the DMV determines the applicant needs a bond, they will provide the applicant with an Affidavit for Bonded Vehicle Title form that must be completed.",
         "Have the vehicle inspected. Bonded title applicants must have their vehicle inspected by either a DMV full service office, a sworn law enforcement officer, or any business authorized by the DMV to conduct inspections. The applicant must also complete parts 1 and 2 of the affidavit during the inspection.",
         "Mail the affidavit to the Title Research Section. After their vehicle has been inspected, title applicants should mail their completed affidavit, as well as copies of any and all ownership documents, to: Nevada Department of Motor Vehicles, Title Research Section, 555 Wright Way, Carson City, NV 89711.",
-        "Purchase a surety bond. After receiving the applicant's Affidavit of Bonded Vehicle Title form, the DMV will mail the applicant a Vehicle Bond Affidavit and will inform the applicant of their required bond amount. Bonded title applicants must purchase and maintain a surety bond in an amount equal to one and a half times the vehicle's MSRP value.",
+        "Purchase a surety bond. After receiving the applicant's Affidavit of Bonded Vehicle Title form, the DMV will mail the applicant a Vehicle Bond Affidavit and will inform the applicant of their required bond amount. Bonded title applicants must purchase and maintain a surety bond in an amount equal to one and a half times the value of the vehicle.",
         "Return all documents to the DMV. After purchasing their bond, bonded title applicants must mail their bond, as well as all affidavits and original documentation, to the Nevada Department of Motor Vehicles."
       ]
     },

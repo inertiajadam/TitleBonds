@@ -40,8 +40,8 @@
         "Watercraft title bond costs:",
         [
           "Bond amounts up to $6,000 cost just $100.",
-          "Bond amounts between $6,001 and $25,000 cost $15 per $1,000 of coverage, starting at $100.",
-          "Bond amounts exceeding $25,000 must be reviewed by an underwriter for pricing, starting at $375."
+          "Bond amounts from $6,001 to $50,000 cost $15 per $1,000 of coverage, starting at $100.",
+          "Bond amounts exceeding $50,000 must be reviewed by an underwriter for pricing, starting at $750."
         ],
         "The Michigan Lost Title Bond costs either $100 or 1.5% of the bond amount, whichever is greater (rates may vary for bonds greater than $25,000)."
       ]

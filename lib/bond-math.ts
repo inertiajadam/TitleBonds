@@ -11,8 +11,14 @@
  * state's page says, stays on the server.
  */
 
-/** Premium is a percentage of the bond amount, not of the vehicle's value. */
-export const PREMIUM_RATE = 0.015;
+/**
+ * Premium is a percentage of the bond amount, not of the vehicle's value.
+ *
+ * Nearly every state is the default. Arkansas is not, which is the reason the
+ * rate is per-rule at all: a single global would have quoted every Arkansas
+ * customer half as much again as they owe.
+ */
+export const DEFAULT_PREMIUM_RATE = 0.015;
 export const MINIMUM_PREMIUM = 100;
 
 export type BondRule = {
@@ -20,6 +26,8 @@ export type BondRule = {
   multiplier: number;
   /** Floor the state applies to the bond amount itself, in dollars. */
   minimumBondAmount?: number;
+  /** Only where the state differs from DEFAULT_PREMIUM_RATE. */
+  premiumRate?: number;
   /** The state's own wording, shown under the figures. */
   basis: string;
 };
@@ -31,6 +39,8 @@ export type BondEstimate =
       bondAmount: number;
       /** Dollars, rounded up so the real figure is never higher than quoted. */
       premium: number;
+      /** The rate actually applied, so the page can state it rather than assume. */
+      premiumRate: number;
       multiplier: number;
       basis: string;
     }
@@ -58,10 +68,13 @@ export function computeEstimate(
     rule.minimumBondAmount ?? 0,
   );
 
+  const premiumRate = rule.premiumRate ?? DEFAULT_PREMIUM_RATE;
+
   return {
     kind: "estimate",
     bondAmount,
-    premium: Math.max(Math.ceil(bondAmount * PREMIUM_RATE), MINIMUM_PREMIUM),
+    premium: Math.max(Math.ceil(bondAmount * premiumRate), MINIMUM_PREMIUM),
+    premiumRate,
     multiplier: rule.multiplier,
     basis: rule.basis,
   };

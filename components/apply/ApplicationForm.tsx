@@ -330,9 +330,10 @@ export function ApplicationForm({ stateName, rule, noRuleReason }: Props) {
                   </div>
                 </dl>
                 <p className="mt-3 border-t border-navy-200 pt-3 text-xs leading-relaxed text-navy-600">
-                  {stateName} requires {estimate.basis.toLowerCase()}. Premium is
-                  1.5% of the bond amount, $100 minimum. These are estimates:
-                  your final amount is set once the vehicle&rsquo;s value is
+                  {stateName} requires {estimate.basis.toLowerCase()}. Premium
+                  is {+(estimate.premiumRate * 100).toFixed(2).replace(/\.?0+$/, "")}%
+                  of the bond amount, $100 minimum. These are estimates: your
+                  final amount is set once the vehicle&rsquo;s value is
                   confirmed, and you are only charged the exact figure once your
                   bond is approved.
                 </p>

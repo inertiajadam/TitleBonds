@@ -7,7 +7,7 @@ import { FaqItem } from "@/components/Faq";
 import { Section, SectionHeading } from "@/components/Section";
 import { Steps } from "@/components/Steps";
 import { StateAnswer, stateAnswerText } from "@/components/StateAnswer";
-import { site } from "@/lib/site";
+import { site, carrierFor } from "@/lib/site";
 import { getAllStates, getState, getStateSlugs } from "@/lib/states";
 import { getPhoto } from "@/lib/photos";
 import { JsonLd } from "@/components/JsonLd";
@@ -167,6 +167,12 @@ export default async function StatePage({ params }: Params) {
                 <p className="mt-5 text-sm text-navy-500">
                   Issued by the {state.agency}
                   {state.statute ? ` under ${state.statute}` : ""}.
+                </p>
+                {/* Who carries the risk, next to the price. Someone deciding
+                    whether to hand over a VIN is entitled to know the bond is
+                    written by a surety company and which one. */}
+                <p className="mt-2 text-sm text-navy-500">
+                  Underwritten by {carrierFor(state.abbr)}.
                 </p>
               </aside>
             )}

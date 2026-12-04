@@ -1,5 +1,10 @@
 import { getAllStates, type TitleBondState } from "@/lib/states";
-import { computeEstimate, type BondEstimate, type BondRule } from "@/lib/bond-math";
+import {
+  computeEstimate,
+  DEFAULT_PREMIUM_RATE,
+  type BondEstimate,
+  type BondRule,
+} from "@/lib/bond-math";
 
 export type { BondEstimate, BondRule };
 
@@ -13,10 +18,15 @@ export type { BondEstimate, BondRule };
  * and the two states it also gives no formula for: Alabama, which it records
  * as a table, and New York, which it records as set by the DMV.
  *
- * Montana and Nevada are the exceptions, and not because they disagree: that
- * column is blank for both, so their multipliers rest on the state pages alone
- * and nothing has confirmed them. They are the two to fix first if a figure
- * ever turns out to be wrong.
+ * That column is blank for Montana and Nevada, so the agency confirmed those
+ * two directly: Montana is the vehicle's appraised value, Nevada one and a
+ * half times its value. Nevada's page had said 1.5x MSRP, which on anything
+ * but a new vehicle is a different number entirely and would have quoted a
+ * bond far larger than the state asks for.
+ *
+ * Arkansas is the one state that does not charge the default rate. It is 1%
+ * rather than 1.5%, which is why the rate belongs to the rule rather than to
+ * the module.
  *
  * Still labelled an estimate on screen, and the wording has to stay that way.
  * The rate sheet settles how the bond amount is calculated; it does not make
@@ -43,7 +53,7 @@ export type { BondEstimate, BondRule };
 const BOND_RULES: Record<string, Omit<BondRule, "basis">> = {
   AK: { multiplier: 1.5 },
   AZ: { multiplier: 1.5 },
-  AR: { multiplier: 1.5 },
+  AR: { multiplier: 1.5, premiumRate: 0.01 },
   CA: { multiplier: 1 },
   CO: { multiplier: 2 },
   CT: { multiplier: 2 },
@@ -52,6 +62,7 @@ const BOND_RULES: Record<string, Omit<BondRule, "basis">> = {
   ID: { multiplier: 1.5 },
   IL: { multiplier: 1.5 },
   IA: { multiplier: 1.5 },
+  MA: { multiplier: 1.5 },
   ME: { multiplier: 1.5 },
   MI: { multiplier: 2 },
   MN: { multiplier: 1.5 },
@@ -108,6 +119,12 @@ export function getBondRule(state: TitleBondState): BondRule | null {
   return { ...rule, basis: state.rates.amountRequired ?? "" };
 }
 
+/** The percentage a state's own page advertises, e.g. "1.5%" -> 0.015. */
+function publishedRate(state: TitleBondState): number | null {
+  const stated = (state.rates.rate ?? "").match(/([\d.]+)\s*%/);
+  return stated ? Number(stated[1]) / 100 : null;
+}
+
 export function estimateBond(state: TitleBondState, vehicleValue: number): BondEstimate {
   return computeEstimate(getBondRule(state), vehicleValue, noFormulaReason(state));
 }
@@ -151,6 +168,17 @@ function validateRules(): void {
     } else if (Number(stated) !== declared) {
       problems.push(
         `${state.name} (${state.abbr}) declares ${declared}x but its page says ${stated}x.`,
+      );
+    }
+
+    // The rate drifts the same way the multiplier does, and costs money when
+    // it does: Arkansas is 1% and everywhere else is 1.5%.
+    const page = publishedRate(state);
+    const charged = BOND_RULES[state.abbr].premiumRate ?? DEFAULT_PREMIUM_RATE;
+    if (page !== null && Math.abs(page - charged) > 1e-9) {
+      problems.push(
+        `${state.name} (${state.abbr}) would quote ${(charged * 100).toFixed(2)}% ` +
+          `but its page advertises ${(page * 100).toFixed(2)}%.`,
       );
     }
   }

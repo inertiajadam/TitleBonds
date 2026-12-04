@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { carriers, site } from "@/lib/site";
 
 /**
  * About page copy.
@@ -63,7 +63,7 @@ export const about: {
     { type: "h2", text: "How the bond gets written" },
     {
       type: "p",
-      text: `A bond is issued by a surety company, not by a website. We take your details, work out the bond your state requires, and place it with our bond partner ${site.partner.name} and the surety that underwrites it. Every bond is subject to that surety's approval and to the requirements of the state agency that will accept it.`,
+      text: `A bond is issued by a surety company, not by a website. We take your details, work out the bond your state requires, and place it with our bond partner ${site.partner.name}. The bonds are underwritten by ${carriers.default}, and in Texas by ${carriers.byState.TX}. Every bond is subject to the surety's approval and to the requirements of the state agency that will accept it.`,
     },
 
     { type: "h2", text: "What we are not" },

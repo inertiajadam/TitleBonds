@@ -1,0 +1,74 @@
+{
+  "slug": "massachusetts-title-bonds",
+  "name": "Massachusetts",
+  "abbr": "MA",
+  "agency": "Massachusetts Registry of Motor Vehicles",
+  "statute": "Massachusetts General Laws Chapter 90D Section 12",
+  "seoTitle": "Massachusetts Bonded Title: Cost & Requirements",
+  "metaDescription": "A bonded title in Massachusetts costs $100 or 1.5% of the bond amount. Bond amount: 1.5x the amount determined by the Registrar. No credit check under $50,000.",
+  "image": "classic-truck",
+  "intro": [
+    "If you do not have proof of ownership (a title) for your motor vehicle, motorhome, motorcycle, trailer or other titled property, you can provide the Commonwealth of Massachusetts with a Certificate of Title Bond in order to replace your lost, stolen, damaged or defective title. You will be able to register your vehicle with this new title.",
+    "Don't overpay, apply today and get your title bond in 3 simple steps. Have questions? Contact us and talk to a title bond expert today."
+  ],
+  "rates": {
+    "noCreditCheckUpTo": "$50,000",
+    "minPremium": "$100",
+    "rate": "1.5%",
+    "instantIssueUpTo": "$50,000",
+    "amountRequired": "1.5x the amount determined by the Massachusetts Registrar of Motor Vehicles"
+  },
+  "faqs": [
+    {
+      "q": "What is a Massachusetts certificate of title bond?",
+      "a": [
+        "A certificate of title bond is a surety bond you file with the Massachusetts Registry of Motor Vehicles when you cannot produce a title for a vehicle you own. It does not prove ownership on its own. It guarantees that if someone later appears and proves a better claim to the vehicle, they can be compensated, which is what allows the Registrar to issue a title on the evidence you do have.",
+        "Massachusetts General Laws Chapter 90D Section 12 is the provision that allows the Registrar to accept a bond in place of the ownership documents you are missing."
+      ]
+    },
+    {
+      "q": "How much does a Massachusetts title bond cost?",
+      "a": [
+        "A Massachusetts certificate of title bond costs $100 or 1.5% of the bond amount, whichever is greater. The premium is a percentage of the bond amount, not of what the vehicle is worth, so the bond amount has to be settled first.",
+        "Bonds up to $50,000 are issued instantly with no credit check."
+      ]
+    },
+    {
+      "q": "How is the Massachusetts bond amount determined?",
+      "a": [
+        "The bond is written for 1.5 times the amount determined by the Massachusetts Registrar of Motor Vehicles. The Registrar sets that figure rather than the surety or the applicant, so the amount is confirmed before the bond is issued."
+      ]
+    },
+    {
+      "q": "How long does a Massachusetts title bond last?",
+      "a": [
+        "Massachusetts certificate of title bonds are written for a 3-year term. They do not renew. Once the term has run and no claim has been made against the bond, the title you were issued stands on its own."
+      ]
+    },
+    {
+      "q": "Do I need a credit check for a Massachusetts title bond?",
+      "a": [
+        "No. Bonds under $50,000 are issued with no credit check at all. The surety is assessing the vehicle's history and the strength of your claim to it, not your finances.",
+        "Because the bond amount is a multiple of the vehicle's value, a $50,000 bond covers a vehicle worth around $33,000, which is more than most of the vehicles anyone needs a bonded title for."
+      ]
+    },
+    {
+      "q": "How do I get a bonded title in Massachusetts?",
+      "a": [
+        "There are three steps, and the Registry does the first one:",
+        [
+          "Apply to the Massachusetts Registry of Motor Vehicles for a bonded title and have them determine your required bond amount.",
+          "Purchase the surety bond for that amount. Most bonds are issued the same day and many are delivered by email within minutes.",
+          "Sign the original bond documents and file them with the Registry with the rest of your title application."
+        ],
+        "The Registry's requirements, not the surety's, decide what evidence of ownership you need to supply alongside the bond."
+      ]
+    },
+    {
+      "q": "Who underwrites a Massachusetts title bond?",
+      "a": [
+        "Massachusetts certificate of title bonds are underwritten by Platte River Insurance Company. The bond is issued by the surety, not by this website, and every bond is subject to the surety's approval and to the Registry's own requirements."
+      ]
+    }
+  ]
+}

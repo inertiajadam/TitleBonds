@@ -30,6 +30,25 @@ export const site = {
 } as const;
 
 /**
+ * Who actually underwrites the bond.
+ *
+ * Named with the agency's permission. It matters to a visitor arriving cold
+ * from an ad: "a website will sell you a bond" and "Platte River writes it"
+ * are different propositions, and only the second is checkable.
+ *
+ * Texas is written by a different company in the same group, so this is a
+ * lookup rather than a constant. Any state not listed gets the default.
+ */
+export const carriers = {
+  default: "Platte River Insurance Company",
+  byState: { TX: "Capitol Indemnity Corporation" } as Record<string, string>,
+};
+
+export function carrierFor(stateAbbr: string): string {
+  return carriers.byState[stateAbbr] ?? carriers.default;
+}
+
+/**
  * Verifiable credentials for the About page.
  *
  * Deliberately empty. Every entry here is a claim a visitor could check and

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { applyUrl } from "@/lib/site";
-import { APPLY_START, trackAttrs, type LinkLocation } from "@/lib/analytics";
+import { APPLY_CLICK, trackAttrs, type LinkLocation } from "@/lib/analytics";
 
 type Props = {
-  /** Shown in the label and reported with the event. */
+  /** Shown in the label and reported with the event. Also tells the partner
+   *  which state to open. */
   stateName?: string;
-  /** Routes straight into that state's application. Slugs are legacy, so this
-   *  cannot be derived from stateName. */
+  /** Unused while the handoff goes to A1; kept plumbed because switching back
+   *  to the on-site form needs it and slugs cannot be derived from the name. */
   stateSlug?: string;
   children?: React.ReactNode;
   variant?: keyof typeof variants;
@@ -42,8 +43,8 @@ export function ApplyButton({
 }: Props) {
   return (
     <Link
-      href={applyUrl(stateSlug)}
-      {...trackAttrs(APPLY_START, location, stateName)}
+      href={applyUrl(stateName && stateSlug ? { name: stateName, slug: stateSlug } : undefined)}
+      {...trackAttrs(APPLY_CLICK, location, stateName)}
       className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${sizes[size]} ${variants[variant]} ${className}`}
     >
       {children ?? (stateName ? `Get Your ${stateName} Bonded Title` : "Apply Now")}

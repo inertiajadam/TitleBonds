@@ -5,7 +5,7 @@
   "agency": "Texas Department of Motor Vehicles",
   "statute": "Texas statute 501.053",
   "seoTitle": "Texas Bonded Title: Cost & Requirements",
-  "metaDescription": "A bonded title in Texas costs $100 or 1.5% of the bond amount. Bond amount: 1.5x the value of the vehicle. No credit check under $50,000.",
+  "metaDescription": "A bonded title in Texas costs $100 or 1.8% of the bond amount. Bond amount: 1.5x the value of the vehicle. No credit check under $50,000.",
   "image": "classic-truck",
   "intro": [
     "If you do not have proof of ownership (a title) for your boat, motor vehicle, motorhome, mobile home, motorcycle or other titled property, you can provide the State of Texas with a Certificate of Title Bond in order to replace your lost, stolen, damaged or defective title. You will be able to register your vehicle with this new title.",
@@ -15,7 +15,7 @@
   "rates": {
     "noCreditCheckUpTo": "$50,000",
     "minPremium": "$100",
-    "rate": "1.5%",
+    "rate": "1.8%",
     "instantIssueUpTo": "$50,000",
     "amountRequired": "1.5x the value of the vehicle"
   },
@@ -70,7 +70,7 @@
     {
       "q": "How much does the Texas Lost Title Bond cost?",
       "a": [
-        "The Texas Lost Title Bond costs either $100 or 1.5% of the bond amount, whichever is greater (rates may vary for bonds greater than $25,000)."
+        "The Texas Lost Title Bond costs either $100 or 1.8% of the bond amount, whichever is greater (rates may vary for bonds greater than $25,000)."
       ]
     },
     {

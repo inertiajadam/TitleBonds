@@ -76,10 +76,10 @@ const BOND_RULES: Record<string, Omit<BondRule, "basis">> = {
   NC: { multiplier: 1.5 },
   RI: { multiplier: 1.5 },
   TN: { multiplier: 1.5 },
-  TX: { multiplier: 1.5 },
+  TX: { multiplier: 1.5, premiumRate: 0.018 },
   UT: { multiplier: 2 },
   VT: { multiplier: 1.5 },
-  WA: { multiplier: 1.5 },
+  WA: { multiplier: 1.5, premiumRate: 0.018 },
   WI: { multiplier: 1.5, minimumBondAmount: 2500 },
   WY: { multiplier: 2 },
 };

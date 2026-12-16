@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isPhotoKey, type PhotoKey } from "@/lib/photos";
+import { hasPartnerApplication } from "@/lib/site";
 
 /**
  * A block of answer content. A plain string is a paragraph; an array of
@@ -71,6 +72,15 @@ function readStates(): TitleBondState[] {
     if (!isPhotoKey(state.image)) {
       throw new Error(
         `State content ${file} names image "${state.image}", which is not in the photo registry.`,
+      );
+    }
+    // Without an entry the state's Apply Now button still renders, but drops
+    // the visitor on A1's generic hub to pick their state again. That is the
+    // sort of silent downgrade a new state page would ship with unnoticed.
+    if (!hasPartnerApplication(state.slug)) {
+      throw new Error(
+        `State content ${file} has no A1 application in partnerApplicationPaths (lib/site.ts). ` +
+          `Read the "Apply online" link from https://a1suretybonds.com/<state>/certificate-of-title-bond.md and add it.`,
       );
     }
     return state;

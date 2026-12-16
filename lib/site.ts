@@ -70,21 +70,79 @@ export type Credential = {
 export const credentials: Credential[] = [];
 
 /**
+ * A1's bond application for each state, keyed by our state slug.
+ *
+ * These are the "Apply online" links published on A1's own per-state pages,
+ * read from those pages on 16 December 2026 and each confirmed to load the
+ * "Start your bond application" form. The second path segment is A1's state
+ * id and happens to be alphabetical by postal abbreviation, but the first is
+ * an opaque bond-form id with no pattern to it, so the table has to be a
+ * table. If A1 renumber a form the link will 404 silently: re-read the
+ * per-state pages (each serves a plain-text version at the same URL + ".md")
+ * rather than guessing.
+ *
+ * Paths only, so the host stays in one place.
+ */
+const partnerApplicationPaths: Record<string, string> = {
+  "alabama-title-bond": "/application/index/1635/2",
+  "alaska-title-bonds": "/application/index/332/1",
+  "arizona-title-bonds": "/application/index/190/4",
+  "arkansas-title-bonds": "/application/index/1664/3",
+  "california-title-bonds": "/application/index/1641/5",
+  "colorado-title-bonds": "/application/index/1643/6",
+  "connecticut-title-bonds": "/application/index/1663/7",
+  "florida-title-bonds": "/application/index/1331/10",
+  "georgia-title-bonds": "/application/index/256/11",
+  "idaho-title-bonds": "/application/index/1666/14",
+  "illinois-title-bonds": "/application/index/267/15",
+  iowa: "/application/index/1665/13",
+  "maine-title-bonds": "/application/index/1667/22",
+  "massachusetts-title-bonds": "/application/index/8758/20",
+  "michigan-title-bonds": "/application/index/1668/23",
+  "minnesota-title-bonds": "/application/index/1669/24",
+  "mississippi-title-bonds": "/application/index/1671/26",
+  missouri: "/application/index/1670/25",
+  "montana-title-bonds": "/application/index/1672/27",
+  "nebraska-title-bonds": "/application/index/1674/30",
+  nevada: "/application/index/8609/34",
+  "new-hampshire-title-bonds": "/application/index/8320/31",
+  "new-mexico-title-bonds": "/application/index/1675/33",
+  "new-york-title-bonds": "/application/index/6905/35",
+  "north-carolina-title-bonds": "/application/index/1673/28",
+  "rhode-island-title-bonds": "/application/index/1677/40",
+  "tennessee-title-bonds": "/application/index/789/43",
+  "texas-title-bonds": "/application/index/1384/44",
+  "utah-title-bonds": "/application/index/1678/45",
+  "vermont-title-bonds": "/application/index/1679/47",
+  "washington-title-bonds": "/application/index/869/48",
+  "wisconsin-title-bonds": "/application/index/1680/49",
+  "wyoming-title-bonds": "/application/index/1681/51",
+};
+
+/** Whether a state has an A1 application wired up. The state loader fails the
+ *  build on any state that does not, so a new state page cannot ship with an
+ *  Apply Now button that drops the visitor on the generic hub. */
+export function hasPartnerApplication(stateSlug: string): boolean {
+  return stateSlug in partnerApplicationPaths;
+}
+
+/**
  * Where an "Apply Now" should send the visitor.
  *
- * Today that is A1 Surety Bonds, who write and issue the bond. The on-site
- * application under /apply is built and working but unlinked; switching back
- * to it means returning this function to `/apply/${state.slug}` and nothing
- * else, which is why the state's slug is still passed in even though only its
- * name is used here.
+ * Today that is A1 Surety Bonds, who write and issue the bond: straight into
+ * that state's application, because the button promises an application and
+ * every extra click between the ad and the form costs conversions. Without a
+ * state — the header, the homepage hero, the blog and FAQ CTAs — there is no
+ * application to pick, so it goes to A1's hub page, which carries their own
+ * state picker.
  *
- * Both are needed because neither follows from the other: the slugs are the
- * legacy WordPress ones, so Tennessee is "tennessee-title-bonds" but Iowa is
- * just "iowa".
+ * The on-site application under /apply is built and working but unlinked;
+ * switching back to it means returning this function to `/apply/${slug}` and
+ * nothing else.
  */
-export function applyUrl(state?: { name: string; slug: string }): string {
-  const base = `${site.partner.url}/surety-bonds/certificate-of-title-bonds`;
-  return state ? `${base}?state=${encodeURIComponent(state.name)}` : base;
+export function applyUrl(stateSlug?: string): string {
+  const path = stateSlug ? partnerApplicationPaths[stateSlug] : undefined;
+  return `${site.partner.url}${path ?? "/surety-bonds/certificate-of-title-bonds"}`;
 }
 
 export const formattedAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;

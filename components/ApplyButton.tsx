@@ -3,11 +3,10 @@ import { applyUrl } from "@/lib/site";
 import { APPLY_CLICK, trackAttrs, type LinkLocation } from "@/lib/analytics";
 
 type Props = {
-  /** Shown in the label and reported with the event. Also tells the partner
-   *  which state to open. */
+  /** Shown in the label and reported with the event. */
   stateName?: string;
-  /** Unused while the handoff goes to A1; kept plumbed because switching back
-   *  to the on-site form needs it and slugs cannot be derived from the name. */
+  /** Picks that state's application. Slugs are the legacy WordPress ones, so
+   *  this cannot be derived from stateName. */
   stateSlug?: string;
   children?: React.ReactNode;
   variant?: keyof typeof variants;
@@ -43,7 +42,7 @@ export function ApplyButton({
 }: Props) {
   return (
     <Link
-      href={applyUrl(stateName && stateSlug ? { name: stateName, slug: stateSlug } : undefined)}
+      href={applyUrl(stateSlug)}
       {...trackAttrs(APPLY_CLICK, location, stateName)}
       className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${sizes[size]} ${variants[variant]} ${className}`}
     >
